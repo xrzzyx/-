@@ -1,29 +1,26 @@
 #include <stdio.h>
-#include<stdlib.h>
+#include <stdlib.h>
 
 #define ElemType int
 
 typedef struct TreeNode
 {
 	ElemType data;
-	struct TreeNode* lchild;
-	struct TreeNode* rchild;
-}TreeNode, * Bitree;
+	struct TreeNode* lchild, * rchild;
+}TreeNode,*BiTree;
 
-//先序遍历
-void preOrder(Bitree T)
+void preOrder(BiTree T)
 {
-	if (T == NULL)
+	if (T != NULL)
 	{
-		return;
+		printf("%d ", T->data);
+		preOrder(T->lchild);
+		preOrder(T->rchild);
 	}
-	printf("%d ", T->data);
-	preOrder(T->lchild);
-	preOrder(T->rchild);
 }
 
-//查找
-int search_bst(Bitree T, ElemType value, Bitree parent, Bitree* pos)
+//找到为1，没找到为0
+int search_bst(BiTree T, int value, BiTree parent, BiTree* pos)
 {
 	if (T == NULL)
 	{
@@ -45,27 +42,22 @@ int search_bst(Bitree T, ElemType value, Bitree parent, Bitree* pos)
 	}
 }
 
-//创建与插入 
-int insert_bst(Bitree* T, ElemType value)
+int insert_bst(BiTree* T, int value)
 {
-	Bitree parent, pos;
-	Bitree curr;
-	//找到插入位置,有了这个数返回1，没有这个数返回0
+	BiTree parent, pos;
+	BiTree curr;
 	int status = search_bst(*T, value, NULL, &pos);
 	if (status == 0)
 	{
-		//没有找到就创建新节点
-		curr = (Bitree)malloc(sizeof(TreeNode));
+		curr = (BiTree)malloc(sizeof(TreeNode));
 		curr->data = value;
 		curr->lchild = NULL;
 		curr->rchild = NULL;
-		//看看要插的位置是什么情况
-		//空
 		if (pos == NULL)
 		{
 			*T = curr;
 		}
-		else if(value<pos->data)
+		else if (value < pos->data)
 		{
 			pos->lchild = curr;
 		}
@@ -73,33 +65,92 @@ int insert_bst(Bitree* T, ElemType value)
 		{
 			pos->rchild = curr;
 		}
+		return 1;
+	}
+	return 0;
+}
+
+int deletee(BiTree* d)
+{
+	BiTree temp, record;
+	if ((*d)->rchild == NULL)//只有左子树或没有，那左子树上来
+	{
+		temp = *d;
+		*d = (*d)->lchild;
+		free(temp);
+	}
+	else if ((*d)->lchild == NULL)//只有右子树，那右子树上来
+	{
+		temp = *d;
+		*d = (*d)->rchild;
+		free(temp);
+	}
+	else
+	{
+		temp = *d;
+		record = (*d)->lchild;
+		// 走到左子树最右端
+		while (record->rchild != NULL)
+		{
+			temp = record;
+			record = record->rchild;
+		}
+		//替换
+		(*d)->data = record->data;
+		if (temp != (*d))
+		{
+			temp->rchild = record->lchild;
+		}
+		else
+		{
+			temp->lchild = record->lchild;
+		}
+		free(record);
+	}
+	return 1;
+}
+
+int delete_bst(BiTree* T, int value)
+{
+	if (*T == NULL)
+	{
+		printf("not found!\n");
 		return 0;
 	}
 	else
 	{
-		return 1;
+		if ((*T)->data == value)
+		{
+			return deletee(T);
+		}
+		else if((*T)->data > value)
+		{
+			return delete_bst(&(*T)->lchild, value);
+		}
+		else
+		{
+			return delete_bst(&(*T)->rchild, value);
+		}
 	}
 }
 
 int main()
 {
 	int i = 0;
-	Bitree T = NULL;
-
+	BiTree T = NULL;
 	int treeArr[] = { 70,55,49,30,39,53,80,75,98,95 };
-	// 构建二叉树
-	for (int i = 0; i < 10; i++)
+	for(int i = 0; i < 10; i++)
 	{
 		insert_bst(&T, treeArr[i]);
 	}
-	// 先序遍历二叉树
+
 	preOrder(T);
 	printf("\n");
 
-	// 插入一个新的节点
-	insert_bst(&T, 99);
+	//删除
+	delete_bst(&T, 49);
+
 	preOrder(T);
 	printf("\n");
-
 	return 0;
 }

@@ -21,9 +21,10 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{f2c218e4-9d5f-4869-bed1-f513b424a821}</ProjectGuid>
-    <RootNamespace>二叉排序树插入</RootNamespace>
+    <ProjectGuid>{a4f0fcbf-65a9-48d1-beae-214ed6d5108b}</ProjectGuid>
+    <RootNamespace>二叉排序树洒出</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>二叉排序树删除</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
